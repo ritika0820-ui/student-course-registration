@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">EduPortal</a>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="register.html" class="btn-primary">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="glass-card">
+            <h2>Welcome Back</h2>
+            <div id="login-message" class="message"></div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 1rem;">Login</button>
+            </form>
+            <p class="link-text" style="margin-top: 1.5rem;">
+                Don't have an account? <a href="register.html">Sign up</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

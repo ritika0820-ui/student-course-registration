@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="dashboard.html" class="logo">EduPortal</a>
+        <nav id="nav-menu">
+            <span id="user-greeting" style="margin-right: 1rem; color: var(--text-secondary);"></span>
+            <button onclick="logout()" class="btn-primary" style="padding: 0.4rem 1.2rem;">Logout</button>
+        </nav>
+    </header>
+
+    <main style="align-items: flex-start; padding-top: 2rem;">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2>Student Dashboard</h2>
+                <div id="dashboard-message" class="message"></div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('available')">Available Courses</button>
+                <button class="tab-btn" onclick="switchTab('enrolled')">My Enrollments</button>
+            </div>
+
+            <div id="available" class="tab-content active">
+                <div class="grid" id="available-courses-grid">
+                    <!-- Courses injected here by JS -->
+                </div>
+            </div>
+
+            <div id="enrolled" class="tab-content">
+                <div class="grid" id="enrolled-courses-grid">
+                    <!-- Enrolled courses injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
